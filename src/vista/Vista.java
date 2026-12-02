@@ -12,6 +12,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Parent;
+import javafx.scene.control.Alert; 
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
@@ -19,6 +20,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.stage.Window;
 import persistencia.RegistroPartida;
 
 public class Vista {
@@ -67,6 +69,7 @@ public class Vista {
     private final Button btnNuevaPartida;
     private final Button btnVerHistorial;
     private final Button btnModo;
+    private final Button btnAyuda;
     private final HBox contenedorCasillas;
     private final List<Label> casillas;
     private final HBox contenedorCorazones;
@@ -96,6 +99,7 @@ public class Vista {
         this.btnNuevaPartida = new Button("Nueva partida");
         this.btnVerHistorial = new Button("Ver historial");
         this.btnModo = new Button("Modo oscuro");
+        this.btnAyuda = new Button("Ayuda");
 
         this.contenedorCasillas = new HBox(6);
         this.contenedorCasillas.setAlignment(Pos.CENTER);
@@ -138,7 +142,8 @@ public class Vista {
             txtNombre,
             btnNuevaPartida,
             btnVerHistorial,
-            btnModo
+            btnModo,
+            btnAyuda
         );
         barraSuperior.setAlignment(Pos.CENTER_LEFT);
 
@@ -192,6 +197,7 @@ public class Vista {
         btnNuevaPartida.setStyle(estiloBoton);
         btnVerHistorial.setStyle(estiloBoton);
         btnModo.setStyle(estiloBoton);
+        btnAyuda.setStyle(estiloBoton);
 
         txtNombre.setStyle(modoOscuro
             ? "-fx-control-inner-background: #232527; -fx-background-color: #232527; " +
@@ -308,6 +314,10 @@ public class Vista {
 
     public Button getBtnModo() {
         return btnModo;
+    }
+
+    public Button getBtnAyuda() {
+        return btnAyuda;
     }
 
     public void setOnLetraSeleccionada(Consumer<Character> manejador) {
@@ -437,6 +447,50 @@ public class Vista {
 // Vista solo pinta el mensaje
     public void mostrarInfoLetra(String texto) {
         lblInfoLetra.setText(texto);
+    }
+
+    public void mostrarAyuda() {
+        Alert ayuda = new Alert(Alert.AlertType.INFORMATION);
+        ayuda.setTitle("Como jugar");
+        ayuda.setHeaderText("Como jugar a Hangman");
+        ayuda.setContentText(
+            "Objetivo: descubre la palabra secreta antes de que se complete el ahorcado.\n\n" +
+            "1. Escribe tu nombre (sin comas) y pulsa Nueva partida.\n" +
+            "2. Pulsa una letra en el teclado fisico o haz clic en el teclado virtual.\n" +
+            "3. Si la letra esta en la palabra, se revela en las casillas.\n" +
+            "4. Si no esta, pierdes un intento y aparece una parte del ahorcado.\n" +
+            "5. Tienes 6 intentos: al llegar a 6 errores pierdes la partida.\n" +
+            "6. Ganas al descubrir todas las letras de la palabra.\n" +
+            "7. Las letras repetidas o los caracteres invalidos no descuentan intentos.\n" +
+            "8. Al terminar, el resultado se guarda automaticamente en el historial.\n\n" +
+            "Ayudas visuales:\n" +
+            "- Letras verdes: acertadas. Letras grises: falladas.\n" +
+            "- Los corazones muestran las vidas que te quedan.\n" +
+            "- El boton Modo oscuro cambia el tema de la interfaz."
+        );
+        ayuda.getDialogPane().setPrefWidth(560);
+
+        Window ventana = raiz.getScene() == null ? null : raiz.getScene().getWindow();
+        if (ventana != null) {
+            ayuda.initOwner(ventana);
+        }
+
+        if (modoOscuro) {
+            ayuda.getDialogPane().setStyle("-fx-background-color: #1f2123;");
+            ayuda.setOnShown(evento -> {
+                ayuda.getDialogPane().lookupAll(".label").forEach(nodo ->
+                    nodo.setStyle("-fx-text-fill: #e6e6e6;")
+                );
+                ayuda.getDialogPane().lookupAll(".button").forEach(nodo ->
+                    nodo.setStyle(
+                        "-fx-background-color: #2a2d30; -fx-text-fill: #e6e6e6; " +
+                        "-fx-border-color: #3f4448; -fx-border-radius: 4; -fx-background-radius: 4;"
+                    )
+                );
+            });
+        }
+
+        ayuda.showAndWait();
     }
 
     public void enfocarJuego() {

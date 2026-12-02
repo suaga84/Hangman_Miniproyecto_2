@@ -54,6 +54,10 @@ public class Controlador {
     public void onCambiarModo() {
         vista.setModoOscuro(!vista.isModoOscuro());
     }
+// VENTANA DE AYUDA
+    public void onAyuda() {
+        vista.mostrarAyuda();
+    }
 
     public void onNuevaPartida() {
         String nombreIngresado = vista.getNombreJugador();
