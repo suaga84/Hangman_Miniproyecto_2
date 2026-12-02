@@ -34,16 +34,16 @@ Integrantes del grupo:
 Miniproyecto_2_Hangman:
 src es la carpeta donde estara las carpetas principales como modelo, vista y controlador
   Main.java                      
-  controlador:
+  1. controlador:
   - Controlador.java: Los eventos, clics y coordinacion con la estructura MVC
-  modelo:
+  2. modelo:
   - Partida.java: Reglas y estado de la partida
   - EstadoPartida.java: EN_CURSO, VICTORIA, DERROTA
   - ResultadoJugada.java: ACIERTO, ERROR, REPETIDA, INVALIDA, PARTIDA_TERMINADA
-  vista:
+  3. vista:
   - Vista.java: interfaz grafica y temas
   - DibujoAhorcado.java: Dibujo del ahorcado en Canvas
-  persistencia:
+  4. persistencia:
   - RepositorioPalabras.java: lectura de palabras.txt
   - RepositorioHistorial.java: Lectura/escritura de historial.txt
   - RegistroPartida.java: Registro de una partida
@@ -59,10 +59,10 @@ README.md
 - Opcional: Visual Studio Code con el Extension Pack for Java.
 
 ## Como ejecutar
-Importante: ejecuta siempre desde la raiz del proyecto, porque "palabras.txt" e "historial.txt" se buscan con rutas relativas.
+Importante: ejecutar siempre desde la raiz del proyecto porque "palabras.txt" e "historial.txt" se buscan con rutas relativas
 
 1. tener instalado la Extension Pack for Java en vscode
-2. Revisar que .vscode/settings.json y .vscode/launch.json tengan la ruta correcta del SDK de JavaFX
+2. Revisar que .vscode/settings.json y .vscode/launch.json tengan la ruta correcta del SDK de JavaFX para no tener problemas al lanzar el juego
 3. Abrir Main.java y pulsar F5, o usar Run y Launch Main
 
 ## Formato de los archivos de datos
