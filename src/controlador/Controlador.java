@@ -38,6 +38,7 @@ public class Controlador {
         vista.getBtnNuevaPartida().setOnAction(e -> onNuevaPartida());
         vista.getBtnVerHistorial().setOnAction(e -> onVerHistorial());
         vista.getBtnModo().setOnAction(e -> onCambiarModo());
+        vista.getBtnAyuda().setOnAction(e -> onAyuda());
         vista.setOnLetraSeleccionada(this::onLetraSeleccionada);
 
         if (escena != null) {
@@ -54,7 +55,7 @@ public class Controlador {
     public void onCambiarModo() {
         vista.setModoOscuro(!vista.isModoOscuro());
     }
-// VENTANA DE AYUDA
+
     public void onAyuda() {
         vista.mostrarAyuda();
     }
