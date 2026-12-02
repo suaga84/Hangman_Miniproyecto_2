@@ -1,0 +1,54 @@
+# ============================================
+# Proyecto Java - El Ahorcado
+# ============================================
+
+# Archivos compilados
+*.class
+*.war
+*.ear
+*.nar
+
+# Salidas de compilación / build
+out/
+bin/
+build/
+target/
+dist/
+classes/
+.gradle/
+
+# SDK local de JavaFX (si se copia dentro del proyecto)
+javafx-sdk-*/
+
+# Registros y errores de la JVM
+*.log
+hs_err_pid*
+replay_pid*
+
+# Datos generados en tiempo de ejecución
+# El historial se crea y actualiza automáticamente al jugar.
+historial.txt
+
+# Configuración local de IDE (contiene rutas absolutas de esta máquina)
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.classpath
+.project
+.factorypath
+.metadata/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales y respaldos
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
