@@ -163,7 +163,7 @@ public class Controlador {
                 return;
             }
             vista.mostrarHistorial(repoHistorial.leerTodos());
-        } catch (IOException e) {
+        } catch (IOException | IllegalArgumentException e) {
             vista.mostrarTextoHistorial("Error al leer el historial: " + e.getMessage());
         }
     }
